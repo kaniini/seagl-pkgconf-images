@@ -1,0 +1,5 @@
+VERSION="1.2.3"
+REQUIRES="bar"
+CFLAGS="$CFLAGS -I/usr/include/foo"
+LIBS_PATH="-L/usr/lib $LIBS_PATH"
+LIBS_LINK_SELF="-lfoo $LIBS_LINK_SELF"

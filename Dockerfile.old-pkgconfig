@@ -1,0 +1,16 @@
+FROM alpine:latest AS build
+
+RUN apk update && apk add --no-cache build-base
+
+WORKDIR /usr/src
+
+RUN wget https://pkgconfig.freedesktop.org/releases/pkgconfig-0.3.5.tar.gz && \
+    tar xf pkgconfig-0.3.5.tar.gz && \
+    cd pkgconfig-0.3.5 && \
+    ./configure --prefix=/usr && make && make install DESTDIR=/usr/obj
+
+FROM alpine:latest AS run
+
+COPY --from=build /usr/obj/ /
+
+COPY ./old-pkgconfig/*.pc /usr/libexec/pkgconfig

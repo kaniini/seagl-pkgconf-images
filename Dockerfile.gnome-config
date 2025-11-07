@@ -1,0 +1,6 @@
+FROM alpine:latest
+
+COPY ./gnome-config.sh /usr/bin/gnome-config
+COPY ./fooConf.sh /usr/lib/fooConf.sh
+
+RUN chmod a+x /usr/bin/gnome-config

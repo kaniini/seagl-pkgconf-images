@@ -1,0 +1,4 @@
+VERSION="1.2.3"
+CFLAGS="$CFLAGS -I/usr/include/bar"
+LIBS_PATH="-L/usr/lib $LIBS_PATH"
+LIBS_LINK_SELF="-lbar $LIBS_LINK_SELF"
