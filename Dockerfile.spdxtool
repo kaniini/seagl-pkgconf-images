@@ -1,0 +1,20 @@
+FROM golang:alpine AS bom-build
+
+RUN go install sigs.k8s.io/bom/cmd/bom@latest
+
+FROM alpine AS pkgconf-build
+
+RUN apk add --no-cache build-base autoconf automake libtool git && \
+    git clone https://github.com/pkgconf/pkgconf && \
+    cd pkgconf && \
+    sh autogen.sh && \
+    ./configure --prefix=/usr --with-pkg-config-path=/usr/lib/pkgconfig:/usr/share/pkgconfig && \
+    make -j`nproc` && \
+    make install DESTDIR=/out
+
+FROM alpine AS final
+
+COPY --from=bom-build /go/bin/bom /usr/bin/bom
+COPY --from=pkgconf-build /out/* /usr
+
+RUN apk add pc:Qt6Widgets
